@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Create Session &amp; Poll Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-borders min-h-[1024px] flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="#" class="flex items-center gap-2.5 px-2">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text leading-none">Relay</span>
+          <span class="font-label text-label-sm text-muted-text">Host Studio</span>
+        </div>
+      </a>
+
+      <nav aria-label="Host Navigation" class="flex flex-col gap-1.5">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cast_for_education</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">My Sessions</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-blue text-on-primary-blue">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Session</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-borders">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">EV</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-text truncate">Dr. Elena Vance</span>
+          <span class="font-body text-label-md text-muted-text truncate">Computer Science</span>
+        </div>
+      </div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-muted-text hover:bg-error-tint hover:text-error-text transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-text">Create Session &amp; Poll Builder</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text">Configure your classroom session details and build interactive polls or Q&amp;A prompts.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="px-gutter-md py-2.5 rounded border border-borders bg-surface text-dark-text hover:bg-surface-muted transition-colors font-label text-label-lg">Save Draft</button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Publish Session</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Column: Session Details & Settings -->
+        <section class="lg:col-span-5 bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-text">Session Details</h2>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Session Title</span>
+            <input type="text" value="CS-301: TCP &amp; Congestion Control" class="w-full rounded border border-borders bg-surface px-gutter-md py-2.5 text-body-md text-dark-text focus:border-primary-blue focus:ring-2 focus:ring-primary-tint focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Description</span>
+            <textarea rows="3" class="w-full rounded border border-borders bg-surface px-gutter-md py-2.5 text-body-md text-dark-text focus:border-primary-blue focus:ring-2 focus:ring-primary-tint focus:outline-none">Week 7 interactive lecture covering AIMD, Slow Start, Fast Recovery, and live student Q&amp;A.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Session Type</span>
+            <select class="w-full rounded border border-borders bg-surface px-gutter-md py-2.5 text-body-md text-dark-text focus:border-primary-blue focus:ring-2 focus:ring-primary-tint focus:outline-none">
+              <option selected>Live Polls + Student Q&amp;A</option>
+              <option>Multiple Choice Polls Only</option>
+              <option>Open-Ended Q&amp;A Only</option>
+            </select>
+          </label>
+
+          <div class="pt-gutter-sm border-t border-borders flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-text">Session Settings</h3>
+
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-text">Allow Anonymous Joining</span>
+                <span class="font-body text-label-md text-muted-text">Students can join without entering a display name.</span>
+              </div>
+              <input type="checkbox" checked class="h-5 w-5 rounded border-borders text-primary-blue focus:ring-primary-blue">
+            </label>
+
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-text">Show Results Automatically</span>
+                <span class="font-body text-label-md text-muted-text">Display live bar chart to students after voting.</span>
+              </div>
+              <input type="checkbox" class="h-5 w-5 rounded border-borders text-primary-blue focus:ring-primary-blue">
+            </label>
+          </div>
+        </section>
+
+        <!-- Right Column: Poll & Question Builder -->
+        <section class="lg:col-span-7 bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <!-- Mode Switcher Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-borders pb-gutter-md">
+            <div class="inline-flex flex-wrap p-1 rounded bg-light-background border border-borders" role="tablist">
+              <button type="button" id="tab-mcq" role="tab" aria-selected="true" onclick="switchBuilder(&#39;mcq&#39;)" class="px-gutter-md py-2 rounded bg-primary-blue text-on-primary-blue font-label text-label-md whitespace-nowrap transition-colors">
+                Multiple Choice Poll (MCQ)
+              </button>
+              <button type="button" id="tab-open" role="tab" aria-selected="false" onclick="switchBuilder(&#39;open&#39;)" class="px-gutter-md py-2 rounded text-muted-text hover:text-dark-text font-label text-label-md whitespace-nowrap transition-colors">
+                Open-Ended Question
+              </button>
+            </div>
+            <span class="font-label text-label-md text-muted-text whitespace-nowrap">Question 1 of 1</span>
+          </div>
+
+          <!-- MCQ Builder Panel -->
+          <div id="panel-mcq" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Poll Question</span>
+              <input type="text" value="Which TCP mechanism halves the congestion window (cwnd) upon a triple duplicate ACK?" class="w-full rounded border border-borders bg-surface px-gutter-md py-2.5 text-body-lg text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </label>
+
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-label text-label-lg text-dark-text">Answer Options</span>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="toggle-correct" checked onchange="toggleCorrectMode(this.checked)" class="h-4 w-4 rounded border-borders text-primary-blue focus:ring-primary-blue">
+                <span class="font-label text-label-md text-muted-text">Enable Correct Answer</span>
+              </label>
+            </div>
+
+            <div id="options-list" class="flex flex-col gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="correct_opt" class="correct-radio h-4 w-4 text-mint-text focus:ring-mint-text">
+                <span class="w-8 h-9 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center shrink-0">A</span>
+                <input type="text" value="Slow Start" class="flex-1 rounded border border-borders px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="correct_opt" checked class="correct-radio h-4 w-4 text-mint-text focus:ring-mint-text">
+                <span class="w-8 h-9 rounded bg-mint-container text-on-mint-container font-label text-label-md flex items-center justify-center shrink-0">B</span>
+                <input type="text" value="Fast Recovery (TCP Reno)" class="flex-1 rounded border border-mint-text bg-mint-tint px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="correct_opt" class="correct-radio h-4 w-4 text-mint-text focus:ring-mint-text">
+                <span class="w-8 h-9 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center shrink-0">C</span>
+                <input type="text" value="Additive Increase" class="flex-1 rounded border border-borders px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="correct_opt" class="correct-radio h-4 w-4 text-mint-text focus:ring-mint-text">
+                <span class="w-8 h-9 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center shrink-0">D</span>
+                <input type="text" value="Stop-and-Wait ARQ" class="flex-1 rounded border border-borders px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <button type="button" onclick="addOption()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-borders bg-surface text-primary-blue hover:bg-primary-tint transition-colors font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                Add Option
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-borders">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-dark-text">Response Timer</span>
+                <select class="w-full rounded border border-borders bg-surface px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option>30 seconds</option>
+                  <option selected>60 seconds</option>
+                  <option>90 seconds</option>
+                  <option>No time limit</option>
+                </select>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded border border-borders bg-surface-subtle cursor-pointer self-end">
+                <span class="font-label text-label-md text-dark-text">Anonymous Responses</span>
+                <input type="checkbox" checked class="h-4 w-4 rounded border-borders text-primary-blue focus:ring-primary-blue">
+              </label>
+            </div>
+          </div>
+
+          <!-- Open-Ended Question Builder Panel -->
+          <div id="panel-open" class="hidden flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Open-Ended Prompt</span>
+              <textarea rows="3" placeholder="e.g., What part of TCP congestion control is still unclear?" class="w-full rounded border border-borders bg-surface px-gutter-md py-2.5 text-body-lg text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">What part of TCP congestion control or flow control would you like reviewed before the midterm?</textarea>
+            </label>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <label class="flex items-center justify-between p-3 rounded border border-borders bg-surface-subtle cursor-pointer">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-dark-text">Allow Anonymous Submissions</span>
+                  <span class="font-body text-label-md text-muted-text">Hide student names on the Q&amp;A board.</span>
+                </div>
+                <input type="checkbox" checked class="h-5 w-5 rounded border-borders text-primary-blue focus:ring-primary-blue">
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded border border-borders bg-surface-subtle cursor-pointer">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-dark-text">Enable Student Voting</span>
+                  <span class="font-body text-label-md text-muted-text">Let participants upvote peer questions.</span>
+                </div>
+                <input type="checkbox" checked class="h-5 w-5 rounded border-borders text-primary-blue focus:ring-primary-blue">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-text">Submission Moderation</span>
+              <select class="w-full rounded border border-borders bg-surface px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option selected>Publish immediately to live board</option>
+                <option>Hold for host approval first</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="pt-gutter-md border-t border-borders flex items-center justify-end gap-gutter-sm">
+            <button type="button" class="px-gutter-lg py-2.5 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors font-label text-label-lg shadow-sm">
+              Publish Poll
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchBuilder(mode) {
+      const mcqPanel = document.getElementById('panel-mcq');
+      const openPanel = document.getElementById('panel-open');
+      const tabMcq = document.getElementById('tab-mcq');
+      const tabOpen = document.getElementById('tab-open');
+      if (mode === 'mcq') {
+        mcqPanel.classList.remove('hidden');
+        mcqPanel.classList.add('flex');
+        openPanel.classList.add('hidden');
+        openPanel.classList.remove('flex');
+        tabMcq.className = 'px-gutter-md py-2 rounded bg-primary-blue text-on-primary-blue font-label text-label-lg transition-colors';
+        tabOpen.className = 'px-gutter-md py-2 rounded text-muted-text hover:text-dark-text font-label text-label-lg transition-colors';
+      } else {
+        openPanel.classList.remove('hidden');
+        openPanel.classList.add('flex');
+        mcqPanel.classList.add('hidden');
+        mcqPanel.classList.remove('flex');
+        tabOpen.className = 'px-gutter-md py-2 rounded bg-primary-blue text-on-primary-blue font-label text-label-lg transition-colors';
+        tabMcq.className = 'px-gutter-md py-2 rounded text-muted-text hover:text-dark-text font-label text-label-lg transition-colors';
+      }
+    }
+    function toggleCorrectMode(enabled) {
+      document.querySelectorAll('.correct-radio').forEach(el => {
+        el.disabled = !enabled;
+        el.classList.toggle('opacity-40', !enabled);
+      });
+    }
+    function addOption() {
+      const list = document.getElementById('options-list');
+      const count = list.children.length;
+      if (count >= 6) return;
+      const letter = String.fromCharCode(65 + count);
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2.5';
+      row.innerHTML = `<input type="radio" name="correct_opt" class="correct-radio h-4 w-4 text-mint-text focus:ring-mint-text"><span class="w-8 h-9 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center shrink-0">${letter}</span><input type="text" placeholder="Enter option ${letter}" class="flex-1 rounded border border-borders px-3 py-2 text-body-md text-dark-text focus:border-primary-blue focus:outline-none">`;
+      list.appendChild(row);
+    }
+  </script>
+
+
+</body></html>

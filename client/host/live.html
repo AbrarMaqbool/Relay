@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Live Host Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/live-host.css">
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;">
+
+  <!-- Live Session Top Control Header (sidebar-free for classroom projection) -->
+  <header class="live-host-header">
+    <div class="live-host-header-inner">
+      <div class="live-host-title-group">
+        <a href="./index.html" class="btn-icon" aria-label="Back to Host Dashboard">
+          <span class="material-symbols-outlined icon-20" aria-hidden="true">arrow_back</span>
+        </a>
+        <img src="../assets/relay-logo.svg" width="30" height="30" alt="">
+        <div style="display:flex;flex-direction:column;min-width:0;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h1 id="live-session-title" class="type-title-lg">CS-301: TCP &amp; Congestion Control</h1>
+            <span class="badge badge-live" role="status">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span>Live Now</span>
+            </span>
+          </div>
+          <div id="live-connection-indicator" class="type-label-md text-mint" style="display:flex;align-items:center;gap:6px;">
+            <span class="material-symbols-outlined icon-16" aria-hidden="true">wifi</span>
+            <span>UI Preview • Real-time WebSocket sync starts in Module 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="live-host-controls-group">
+        <button type="button" id="live-qr-trigger" class="join-chip-btn" aria-label="Open large QR join modal">
+          <span id="live-qr-thumb"></span>
+          <span style="display:flex;flex-direction:column;">
+            <span class="type-label-sm text-muted">Join Code (Click QR)</span>
+            <span id="live-session-code" class="type-title-md text-primary tabular-nums" style="font-family:var(--font-mono);font-weight:700;">CS-4029</span>
+          </span>
+        </button>
+
+        <div class="online-pill tabular-nums">
+          <span class="material-symbols-outlined icon-20" aria-hidden="true">groups</span>
+          <span id="live-online-count" class="type-label-lg">84</span>
+          <span class="type-label-md">online</span>
+        </div>
+
+        <!-- Connection State Preview Dropdown -->
+        <div class="dropdown" data-dropdown>
+          <button type="button" class="btn btn-secondary btn-sm" data-dropdown-trigger aria-haspopup="menu">
+            <span class="material-symbols-outlined icon-16" aria-hidden="true">tune</span>
+            <span>Preview State</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item is-selected" data-conn-preview="connected">Connected (Live)</button>
+            <button type="button" class="dropdown-item" data-conn-preview="reconnecting">Reconnecting</button>
+            <button type="button" class="dropdown-item" data-conn-preview="offline">Disconnected / Offline</button>
+            <button type="button" class="dropdown-item" data-conn-preview="empty">Empty Poll &amp; Q&amp;A</button>
+          </div>
+        </div>
+
+        <button type="button" id="live-end-session-btn" class="btn btn-danger">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">stop_circle</span>
+          <span>End Session</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="live-host-main">
+    <div id="live-host-banner" class="is-hidden"></div>
+
+    <div class="live-host-grid">
+      <!-- Left / Main Area: Active Poll & Live Results -->
+      <section class="live-poll-col" id="live-poll-panel"></section>
+
+      <!-- Right Panel: Q&A Moderation -->
+      <aside class="card live-qa-col" style="overflow:hidden;">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <h2 class="type-title-lg">Student Q&amp;A</h2>
+            <span id="live-qa-count-badge" class="badge badge-primary tabular-nums">3</span>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="Q&amp;A Moderation Filter">
+            <button type="button" class="segmented-tab is-active" data-qa-filter="published" role="tab" aria-selected="true">Published</button>
+            <button type="button" class="segmented-tab" data-qa-filter="pending" role="tab" aria-selected="false">Pending (<span id="live-qa-pending-count">1</span>)</button>
+          </div>
+        </div>
+
+        <div id="live-qa-feed" class="live-qa-feed"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="../js/pages/live-host.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Relay Design System Tokens
+   Source of truth: reference/stitch_ui/.../relay_design_system.md
+   ========================================================================== */
+
+:root {
+  /* Brand & Semantic Colors */
+  --color-primary: #4059AD;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #254094;
+  --color-primary-tint: #EFF0FF;
+  --color-primary-container: #DCE1FF;
+  --color-on-primary-container: #03287C;
+
+  --color-secondary: #6B9AC4;
+  --color-on-secondary: #001D32;
+  --color-secondary-tint: #E7F2FF;
+  --color-secondary-container: #CDE5FF;
+  --color-on-secondary-container: #114A70;
+
+  --color-mint: #97D8C4;
+  --color-on-mint: #002019;
+  --color-mint-tint: #F3FFF9;
+  --color-mint-container: #AEF0DB;
+  --color-on-mint-container: #035142;
+  --color-mint-text: #276959;
+
+  --color-yellow: #F4B942;
+  --color-on-yellow: #271900;
+  --color-yellow-tint: #FFEED8;
+  --color-yellow-container: #FFDEA7;
+  --color-on-yellow-container: #5E4200;
+
+  --color-error: #CA4C4C;
+  --color-error-dark: #AD3034;
+  --color-on-error-dark: #FFFFFF;
+  --color-error-tint: #FFEDEB;
+  --color-error-text: #8B171F;
+
+  /* Surfaces, Text & Borders */
+  --color-bg: #EFF2F1;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FAFDFC;
+  --color-surface-muted: #EEF1F0;
+
+  --color-text: #202534;
+  --color-text-muted: #5B5F5F;
+  --color-text-subtle: #737B8C;
+
+  --color-border: #E3E7EC;
+  --color-border-strong: #C4C7C6;
+
+  /* Typography Families */
+  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --text-display-lg-size: 48px;
+  --text-display-lg-line: 56px;
+  --text-display-lg-track: -0.5px;
+
+  --text-display-lg-mobile-size: 32px;
+  --text-display-lg-mobile-line: 40px;
+  --text-display-lg-mobile-track: -0.25px;
+
+  --text-headline-lg-size: 36px;
+  --text-headline-lg-line: 44px;
+  --text-headline-lg-track: -0.5px;
+
+  --text-headline-lg-mobile-size: 28px;
+  --text-headline-lg-mobile-line: 36px;
+  --text-headline-lg-mobile-track: -0.25px;
+
+  --text-headline-md-size: 28px;
+  --text-headline-md-line: 36px;
+  --text-headline-md-track: -0.25px;
+
+  --text-headline-sm-size: 22px;
+  --text-headline-sm-line: 30px;
+  --text-headline-sm-track: -0.15px;
+
+  --text-title-lg-size: 18px;
+  --text-title-lg-line: 26px;
+
+  --text-title-md-size: 16px;
+  --text-title-md-line: 24px;
+
+  --text-body-lg-size: 16px;
+  --text-body-lg-line: 24px;
+
+  --text-body-md-size: 14px;
+  --text-body-md-line: 20px;
+
+  --text-label-lg-size: 14px;
+  --text-label-lg-line: 20px;
+
+  --text-label-md-size: 12px;
+  --text-label-md-line: 16px;
+  --text-label-md-track: 0.25px;
+
+  --text-mono-lg-size: 24px;
+  --text-mono-lg-line: 32px;
+  --text-mono-lg-track: 2px;
+
+  --text-mono-md-size: 14px;
+  --text-mono-md-line: 20px;
+  --text-mono-md-track: 0.5px;
+
+  /* 4px / 8px Spacing Scale */
+  --space-1: 4px;    /* gutter-xs */
+  --space-2: 8px;    /* gutter-sm */
+  --space-3: 12px;
+  --space-4: 16px;   /* gutter-md */
+  --space-5: 20px;
+  --space-6: 24px;   /* gutter-lg / page-margin */
+  --space-8: 32px;   /* gutter-xl */
+  --space-12: 48px;  /* section */
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;     /* DEFAULT: buttons, inputs */
+  --radius-lg: 12px;    /* md: inner cards, option cards */
+  --radius-xl: 16px;    /* lg: main cards */
+  --radius-2xl: 24px;   /* xl: hero CTA, student join card */
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px 0 rgba(32, 37, 52, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(32, 37, 52, 0.08), 0 2px 4px -2px rgba(32, 37, 52, 0.04);
+  --shadow-lg: 0 12px 28px -6px rgba(32, 37, 52, 0.14), 0 4px 10px -4px rgba(32, 37, 52, 0.06);
+
+  /* Layout Widths & Breakpoints (reference) */
+  --container-landing: 1280px;
+  --container-builder: 1152px;
+  --container-mobile: 448px;
+  --sidebar-width: 256px;
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* Motion */
+  --duration-state: 150ms;
+  --duration-surface: 250ms;
+  --duration-bar: 300ms;
+  --ease-state: ease-out;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Z-index layers */
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Student Live Participation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[884px] flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-md min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Session Header -->
+    <header class="bg-surface border-b border-borders px-gutter-md py-3.5 flex flex-col gap-2 sticky top-0 z-20">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+            <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+          </svg>
+          <span class="font-mono text-label-md text-primary-blue bg-primary-tint px-2 py-0.5 rounded-sm tabular-nums">CS-4029</span>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-container text-on-mint-container">
+          <span class="w-2 h-2 rounded-full bg-mint-text" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col">
+        <h1 class="font-headline text-title-md text-dark-text">CS-301: TCP &amp; Congestion Control</h1>
+        <span class="font-body text-label-md text-muted-text">Host: Dr. Elena Vance</span>
+      </div>
+
+      <!-- Polls / Q&A Navigation Tabs -->
+      <nav aria-label="Student Session Tabs" class="grid grid-cols-2 gap-1 p-1 rounded bg-light-background border border-borders mt-1">
+        <a href="#" aria-current="page" class="py-2 rounded bg-primary-blue text-on-primary-blue text-center font-label text-label-md">Polls</a>
+        <a href="#" class="py-2 rounded text-muted-text hover:text-dark-text text-center font-label text-label-md">Q&amp;A (4)</a>
+      </nav>
+    </header>
+
+    <!-- Main Poll Area -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <!-- State 1: Active Question -->
+      <section id="poll-voting-view" class="bg-surface border border-borders rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-primary-blue">Poll 1 of 3</span>
+          <span class="inline-flex items-center gap-1 font-mono text-label-md text-on-yellow-container bg-yellow-container px-2.5 py-0.5 rounded-full tabular-nums">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">timer</span>
+            00:42
+          </span>
+        </div>
+
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-text">
+          Which TCP mechanism halves the congestion window (cwnd) upon a triple duplicate ACK?
+        </h2>
+
+        <!-- Large Selectable MCQ Option Cards -->
+        <div class="flex flex-col gap-2.5" role="radiogroup" aria-label="Poll Options">
+          <button type="button" onclick="selectOption(this, &#39;A&#39;)" class="mcq-card w-full p-gutter-md rounded-md border border-borders bg-surface hover:border-primary-blue text-left flex items-center justify-between gap-3 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="opt-letter w-8 h-8 rounded bg-light-background text-dark-text font-label text-label-lg flex items-center justify-center shrink-0">A</span>
+              <span class="font-body text-body-lg text-dark-text">Slow Start</span>
+            </div>
+            <span class="opt-icon material-symbols-outlined text-borders text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" onclick="selectOption(this, &#39;B&#39;)" class="mcq-card w-full p-gutter-md rounded-md border-2 border-primary-blue bg-primary-tint text-left flex items-center justify-between gap-3 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="opt-letter w-8 h-8 rounded bg-primary-blue text-on-primary-blue font-label text-label-lg flex items-center justify-center shrink-0">B</span>
+              <span class="font-body text-title-md text-dark-text">Fast Recovery (TCP Reno)</span>
+            </div>
+            <span class="opt-icon material-symbols-outlined text-primary-blue text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </button>
+
+          <button type="button" onclick="selectOption(this, &#39;C&#39;)" class="mcq-card w-full p-gutter-md rounded-md border border-borders bg-surface hover:border-primary-blue text-left flex items-center justify-between gap-3 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="opt-letter w-8 h-8 rounded bg-light-background text-dark-text font-label text-label-lg flex items-center justify-center shrink-0">C</span>
+              <span class="font-body text-body-lg text-dark-text">Additive Increase</span>
+            </div>
+            <span class="opt-icon material-symbols-outlined text-borders text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" onclick="selectOption(this, &#39;D&#39;)" class="mcq-card w-full p-gutter-md rounded-md border border-borders bg-surface hover:border-primary-blue text-left flex items-center justify-between gap-3 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="opt-letter w-8 h-8 rounded bg-light-background text-dark-text font-label text-label-lg flex items-center justify-center shrink-0">D</span>
+              <span class="font-body text-body-lg text-dark-text">Stop-and-Wait ARQ</span>
+            </div>
+            <span class="opt-icon material-symbols-outlined text-borders text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="submitAnswer()" class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors font-label text-label-lg shadow-sm">
+          Submit Answer
+        </button>
+      </section>
+
+      <!-- State 2: Answer Submitted Confirmation + Live Results -->
+      <section id="poll-submitted-view" class="hidden bg-surface border border-borders rounded-lg p-gutter-md shadow-sm flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-md bg-mint-tint border border-mint-container flex items-center gap-3">
+          <span class="material-symbols-outlined text-mint-text text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-mint-container">Answer Submitted</span>
+            <span class="font-body text-label-md text-mint-text">You selected Option B. Live results are shown below.</span>
+          </div>
+        </div>
+
+        <h2 class="font-headline text-title-lg text-dark-text">
+          Which TCP mechanism halves the congestion window (cwnd) upon a triple duplicate ACK?
+        </h2>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between text-label-md">
+              <span class="text-dark-text font-semibold">B. Fast Recovery (TCP Reno)</span>
+              <span class="text-primary-blue tabular-nums">66%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-primary-blue rounded-full" style="width: 66%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between text-label-md">
+              <span class="text-muted-text">C. Additive Increase</span>
+              <span class="text-muted-text tabular-nums">17%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full" style="width: 17%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between text-label-md">
+              <span class="text-muted-text">A. Slow Start</span>
+              <span class="text-muted-text tabular-nums">10%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full" style="width: 10%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between text-label-md">
+              <span class="text-muted-text">D. Stop-and-Wait ARQ</span>
+              <span class="text-muted-text tabular-nums">7%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full" style="width: 7%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="resetVote()" class="w-full py-2.5 rounded border border-borders text-muted-text hover:bg-surface-muted font-label text-label-md transition-colors">
+          Change Answer
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function selectOption(card, letter) {
+      document.querySelectorAll('.mcq-card').forEach(el => {
+        el.className = 'mcq-card w-full p-gutter-md rounded-md border border-borders bg-surface hover:border-primary-blue text-left flex items-center justify-between gap-3 transition-colors';
+        el.querySelector('.opt-letter').className = 'opt-letter w-8 h-8 rounded bg-light-background text-dark-text font-label text-label-lg flex items-center justify-center shrink-0';
+        const icon = el.querySelector('.opt-icon');
+        icon.textContent = 'radio_button_unchecked';
+        icon.className = 'opt-icon material-symbols-outlined text-borders text-[22px]';
+        icon.style.fontVariationSettings = '';
+      });
+      card.className = 'mcq-card w-full p-gutter-md rounded-md border-2 border-primary-blue bg-primary-tint text-left flex items-center justify-between gap-3 transition-colors';
+      card.querySelector('.opt-letter').className = 'opt-letter w-8 h-8 rounded bg-primary-blue text-on-primary-blue font-label text-label-lg flex items-center justify-center shrink-0';
+      const activeIcon = card.querySelector('.opt-icon');
+      activeIcon.textContent = 'check_circle';
+      activeIcon.className = 'opt-icon material-symbols-outlined text-primary-blue text-[22px]';
+      activeIcon.style.fontVariationSettings = "'FILL' 1";
+    }
+    function submitAnswer() {
+      document.getElementById('poll-voting-view').classList.add('hidden');
+      document.getElementById('poll-submitted-view').classList.remove('hidden');
+      document.getElementById('poll-submitted-view').classList.add('flex');
+    }
+    function resetVote() {
+      document.getElementById('poll-submitted-view').classList.add('hidden');
+      document.getElementById('poll-submitted-view').classList.remove('flex');
+      document.getElementById('poll-voting-view').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

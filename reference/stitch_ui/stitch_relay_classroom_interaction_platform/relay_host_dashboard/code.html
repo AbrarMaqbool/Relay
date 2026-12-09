@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Host Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-borders min-h-[1024px] flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="#" class="flex items-center gap-2.5 px-2">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text leading-none">Relay</span>
+          <span class="font-label text-label-sm text-muted-text">Host Studio</span>
+        </div>
+      </a>
+
+      <nav aria-label="Host Navigation" class="flex flex-col gap-1.5">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-blue text-on-primary-blue">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cast_for_education</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">My Sessions</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Session</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-borders">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">EV</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-text truncate">Dr. Elena Vance</span>
+          <span class="font-body text-label-md text-muted-text truncate">Computer Science</span>
+        </div>
+      </div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-muted-text hover:bg-error-tint hover:text-error-text transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden bg-surface border-b border-borders px-gutter-md h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <span class="font-headline text-title-md text-dark-text">Relay</span>
+      </div>
+      <button type="button" aria-label="Open menu" class="p-2 rounded border border-borders text-dark-text">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Welcome Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-text">Welcome back!</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text">Manage your live classroom sessions, polls, and student Q&amp;A.</p>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors duration-state-change shadow-sm self-start sm:self-auto">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create New Session</span>
+        </button>
+      </div>
+
+      <!-- Summary Metric Cards -->
+      <section aria-label="Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted-text">Total Sessions</span>
+            <span class="w-9 h-9 rounded-md bg-primary-tint text-primary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">co_present</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-text tabular-nums">24</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-mint-text">1 live right now</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted-text">Total Participants</span>
+            <span class="w-9 h-9 rounded-md bg-secondary-tint text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-text tabular-nums">1,284</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-mint-text">+18% this semester</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted-text">Total Polls</span>
+            <span class="w-9 h-9 rounded-md bg-mint-tint text-mint-text flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">poll</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-text tabular-nums">68</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">94.2% avg response rate</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted-text">Total Questions</span>
+            <span class="w-9 h-9 rounded-md bg-yellow-tint text-on-yellow-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-text tabular-nums">312</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">289 marked answered</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Quick Action Card + Recent Sessions Table -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Quick Action Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="xl:col-span-4 bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-1">
+            <span class="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full bg-yellow-container text-on-yellow-container font-label text-label-sm">Quick Start</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-text mt-1">Launch an Activity</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Start a quick classroom poll or open an audience Q&amp;A board for your next lecture.</p>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" class="w-full flex items-center justify-between p-gutter-md rounded-md border border-borders hover:border-primary-blue hover:bg-primary-tint transition-colors duration-state-change text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded bg-primary-blue text-on-primary-blue flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ballot</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-dark-text">Create a Quick Poll</span>
+                  <span class="font-body text-label-md text-muted-text">MCQ with live bar results</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-muted-text text-[20px]" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" class="w-full flex items-center justify-between p-gutter-md rounded-md border border-borders hover:border-primary-blue hover:bg-secondary-tint transition-colors duration-state-change text-left">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">question_answer</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-dark-text">Start Q&amp;A Session</span>
+                  <span class="font-body text-label-md text-muted-text">Upvoted student questions</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-muted-text text-[20px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Recent Sessions Table -->
+        <section class="xl:col-span-8 bg-surface border border-borders rounded-lg shadow-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-borders flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-text">Recent Sessions</h2>
+            <a href="#" class="font-label text-label-lg text-primary-blue hover:underline">View all sessions</a>
+          </div>
+          <div class="overflow-x-auto" data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-borders bg-surface-subtle">
+                  <th scope="col" class="px-gutter-lg py-3 text-muted-text"><span data-design-text-token="label-md" class="font-label text-label-md">Session Title</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 text-muted-text"><span data-design-text-token="label-md" class="font-label text-label-md">Date</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 text-muted-text"><span data-design-text-token="label-md" class="font-label text-label-md">Participants</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 text-muted-text"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 text-right text-muted-text"><span data-design-text-token="label-md" class="font-label text-label-md">Action</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borders">
+                <tr class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-gutter-lg py-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-title-md text-dark-text">CS-301: TCP &amp; Congestion Control</span>
+                      <span class="font-mono text-label-sm text-muted-text">Code: CS-4029</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-muted-text tabular-nums text-body-md">Dec 5, 2026</td>
+                  <td class="px-gutter-lg py-4 text-dark-text tabular-nums text-body-md">84</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-full bg-mint-text" aria-hidden="true"></span>
+                      Live
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors font-label text-label-md whitespace-nowrap">Open Live</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-gutter-lg py-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-title-md text-dark-text">CS-301: DNS &amp; HTTP/3 Architecture</span>
+                      <span class="font-mono text-label-sm text-muted-text">Code: CS-3812</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-muted-text tabular-nums text-body-md">Dec 3, 2026</td>
+                  <td class="px-gutter-lg py-4 text-dark-text tabular-nums text-body-md">79</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-muted-text font-label text-label-sm whitespace-nowrap">Ended</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded bg-primary-tint text-on-primary-container hover:bg-primary-container transition-colors font-label text-label-md whitespace-nowrap">View Results</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-gutter-lg py-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-title-md text-dark-text">CS-210: Graph Traversal Lab</span>
+                      <span class="font-mono text-label-sm text-muted-text">Code: GR-9104</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-muted-text tabular-nums text-body-md">Dec 1, 2026</td>
+                  <td class="px-gutter-lg py-4 text-dark-text tabular-nums text-body-md">62</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-muted-text font-label text-label-sm whitespace-nowrap">Ended</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded bg-primary-tint text-on-primary-container hover:bg-primary-container transition-colors font-label text-label-md whitespace-nowrap">View Results</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors">
+                  <td class="px-gutter-lg py-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-title-md text-dark-text">CS-301: Routing Protocols (OSPF &amp; BGP)</span>
+                      <span class="font-mono text-label-sm text-muted-text">Code: RT-5520</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-muted-text tabular-nums text-body-md">Dec 8, 2026</td>
+                  <td class="px-gutter-lg py-4 text-muted-text tabular-nums text-body-md">0</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Scheduled</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-borders bg-surface text-dark-text hover:bg-surface-muted transition-colors font-label text-label-md">Edit</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

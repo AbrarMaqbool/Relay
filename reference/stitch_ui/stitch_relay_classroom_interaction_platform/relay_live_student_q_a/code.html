@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Live Student Q&amp;A</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[884px] flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-md min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Session Header -->
+    <header class="bg-surface border-b border-borders px-gutter-md py-3.5 flex flex-col gap-2 sticky top-0 z-20">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+            <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+          </svg>
+          <span class="font-mono text-label-md text-primary-blue bg-primary-tint px-2 py-0.5 rounded-sm tabular-nums">CS-4029</span>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-container text-on-mint-container">
+          <span class="w-2 h-2 rounded-full bg-mint-text" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col">
+        <h1 class="font-headline text-title-md text-dark-text">CS-301: TCP &amp; Congestion Control</h1>
+        <span class="font-body text-label-md text-muted-text">Host: Dr. Elena Vance</span>
+      </div>
+
+      <!-- Polls / Q&A Navigation Tabs -->
+      <nav aria-label="Student Session Tabs" class="grid grid-cols-2 gap-1 p-1 rounded bg-light-background border border-borders mt-1">
+        <a href="#" class="py-2 rounded text-muted-text hover:text-dark-text text-center font-label text-label-md">Polls</a>
+        <a href="#" aria-current="page" class="py-2 rounded bg-primary-blue text-on-primary-blue text-center font-label text-label-md">Q&amp;A (4)</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+      <!-- Question Submission Form -->
+      <form class="bg-surface border border-borders rounded-lg p-gutter-md shadow-sm flex flex-col gap-3" onsubmit="submitQuestion(event)">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Ask the Host a Question</span>
+          <textarea id="qa-input" rows="2" placeholder="Type your question for Dr. Vance..." class="w-full rounded border border-borders bg-surface px-3 py-2 text-body-md text-dark-text placeholder:text-subtle-text focus:border-primary-blue focus:ring-2 focus:ring-primary-tint focus:outline-none"></textarea>
+        </label>
+        <div class="flex items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="qa-anon" checked class="h-4 w-4 rounded border-borders text-primary-blue focus:ring-primary-blue">
+            <span class="font-body text-label-md text-muted-text">Post anonymously</span>
+          </label>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors font-label text-label-md">
+            Send Question
+          </button>
+        </div>
+      </form>
+
+      <!-- Sort Controls -->
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-md text-muted-text">4 Questions</span>
+        <div class="inline-flex p-0.5 rounded bg-surface border border-borders">
+          <button type="button" id="sort-pop" onclick="setSort(&#39;popular&#39;)" class="px-2.5 py-1 rounded bg-primary-tint text-on-primary-container font-label text-label-sm">Most Popular</button>
+          <button type="button" id="sort-new" onclick="setSort(&#39;newest&#39;)" class="px-2.5 py-1 rounded text-muted-text font-label text-label-sm">Newest</button>
+        </div>
+      </div>
+
+      <!-- Submitted Questions List -->
+      <div class="flex flex-col gap-2.5" id="student-qa-list">
+        <!-- Pinned Question -->
+        <article class="bg-surface border border-warm-yellow rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-yellow-container text-on-yellow-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">push_pin</span>
+                Pinned
+              </span>
+              <span class="font-label text-label-sm text-muted-text">Anonymous • 2m ago</span>
+            </div>
+            <p class="font-body text-body-md text-dark-text">Why does TCP Tahoe reset cwnd to 1 MSS on a triple duplicate ACK instead of halving it like Reno?</p>
+          </div>
+          <button type="button" onclick="toggleUpvote(this)" class="shrink-0 flex flex-col items-center justify-center min-w-[48px] py-2 px-2 rounded-md border border-primary-blue bg-primary-tint text-primary-blue transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+            <span class="vote-count font-label text-label-md tabular-nums">19</span>
+          </button>
+        </article>
+
+        <!-- Question 2 -->
+        <article class="bg-surface border border-borders rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-muted-text">Maya Lin • 4m ago</span>
+            <p class="font-body text-body-md text-dark-text">In real-world Linux kernels, is CUBIC or BBR used more often than Reno today?</p>
+          </div>
+          <button type="button" onclick="toggleUpvote(this)" class="shrink-0 flex flex-col items-center justify-center min-w-[48px] py-2 px-2 rounded-md border border-borders bg-surface-subtle text-muted-text hover:border-primary-blue hover:text-primary-blue transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+            <span class="vote-count font-label text-label-md tabular-nums">14</span>
+          </button>
+        </article>
+
+        <!-- Question 3 (Answered) -->
+        <article class="bg-surface border border-borders rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">Answered</span>
+              <span class="font-label text-label-sm text-muted-text">Jordan Patel • 9m ago</span>
+            </div>
+            <p class="font-body text-body-md text-muted-text">Will RTT estimation using EWMA be covered on Friday&#39;s midterm?</p>
+          </div>
+          <button type="button" onclick="toggleUpvote(this)" class="shrink-0 flex flex-col items-center justify-center min-w-[48px] py-2 px-2 rounded-md border border-borders bg-surface-subtle text-muted-text transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+            <span class="vote-count font-label text-label-md tabular-nums">8</span>
+          </button>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleUpvote(btn) {
+      const countEl = btn.querySelector('.vote-count');
+      let count = parseInt(countEl.textContent, 10);
+      const active = btn.classList.contains('border-primary-blue');
+      if (active) {
+        countEl.textContent = count - 1;
+        btn.className = 'shrink-0 flex flex-col items-center justify-center min-w-[48px] py-2 px-2 rounded-md border border-borders bg-surface-subtle text-muted-text hover:border-primary-blue hover:text-primary-blue transition-colors';
+      } else {
+        countEl.textContent = count + 1;
+        btn.className = 'shrink-0 flex flex-col items-center justify-center min-w-[48px] py-2 px-2 rounded-md border border-primary-blue bg-primary-tint text-primary-blue transition-colors';
+      }
+    }
+    function setSort(mode) {
+      const pop = document.getElementById('sort-pop');
+      const nw = document.getElementById('sort-new');
+      if (mode === 'popular') {
+        pop.className = 'px-2.5 py-1 rounded bg-primary-tint text-on-primary-container font-label text-label-sm';
+        nw.className = 'px-2.5 py-1 rounded text-muted-text font-label text-label-sm';
+      } else {
+        nw.className = 'px-2.5 py-1 rounded bg-primary-tint text-on-primary-container font-label text-label-sm';
+        pop.className = 'px-2.5 py-1 rounded text-muted-text font-label text-label-sm';
+      }
+    }
+    function submitQuestion(e) {
+      e.preventDefault();
+      const input = document.getElementById('qa-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const anon = document.getElementById('qa-anon').checked;
+      const card = document.createElement('article');
+      card.className = 'bg-surface border border-borders rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-3';
+      card.innerHTML = `<div class="flex flex-col gap-1.5"><span class="font-label text-label-sm text-muted-text">${anon ? 'Anonymous' : 'Alex Rivera'} • Just now</span><p class="font-body text-body-md text-dark-text"></p></div><button type="button" onclick="toggleUpvote(this)" class="shrink-0 flex flex-col items-center justify-center min-w-[48px] py-2 px-2 rounded-md border border-primary-blue bg-primary-tint text-primary-blue transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span><span class="vote-count font-label text-label-md tabular-nums">1</span></button>`;
+      card.querySelector('p').textContent = text;
+      document.getElementById('student-qa-list').prepend(card);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

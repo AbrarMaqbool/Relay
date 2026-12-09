@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Join a Session</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[884px] flex flex-col items-center justify-center p-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="w-full max-w-md flex flex-col gap-gutter-lg">
+    <!-- Joining Card -->
+    <section class="bg-surface border border-borders rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="flex items-center gap-2.5">
+          <svg width="36" height="36" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+            <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-dark-text">Relay</span>
+        </div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-text mt-1">Join a Session</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Enter the code shown on your classroom screen to participate in live polls and Q&amp;A.</p>
+      </div>
+
+      <!-- Join Form -->
+      <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Session Code</span>
+          <input type="text" value="CS-4029" placeholder="e.g., CS-4029" class="w-full rounded border border-borders bg-surface px-gutter-md py-3 font-mono text-mono-lg text-center text-primary-blue uppercase tracking-widest focus:border-primary-blue focus:ring-2 focus:ring-primary-tint focus:outline-none">
+        </label>
+
+        <label data-component-id="input-field-text-hint" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-text">Display Name <span class="text-muted-text font-normal">(Optional)</span></span>
+          <input type="text" placeholder="e.g., Alex Rivera" class="w-full rounded border border-borders bg-surface px-gutter-md py-3 text-body-lg text-dark-text placeholder:text-subtle-text focus:border-primary-blue focus:ring-2 focus:ring-primary-tint focus:outline-none">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-muted-text">Leave blank to participate anonymously if enabled by host.</span>
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 transition-colors shadow-sm mt-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Join Session</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- QR Code Guidance -->
+      <div class="p-gutter-md rounded-md bg-light-background border border-borders flex items-start gap-3">
+        <span class="w-9 h-9 rounded bg-surface border border-borders text-primary-blue flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+        </span>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-md text-dark-text">Prefer scanning?</span>
+          <p class="font-body text-label-md text-muted-text">Point your phone camera at the QR code on the projector screen to join instantly without typing.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="text-center font-label text-label-md text-muted-text">Relay • Connect. Ask. Interact.</p>
+  </main>
+
+
+
+</body></html>

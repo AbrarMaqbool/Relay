@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Join a Session</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/participant.css">
+</head>
+<body class="join-page-body">
+
+  <main class="join-main">
+    <section class="card card--xl card-pad-lg" style="display:flex;flex-direction:column;gap:24px;">
+      <!-- Brand Header -->
+      <div class="join-brand-head">
+        <a href="../index.html" class="brand-link" aria-label="Back to Relay Home">
+          <img src="../assets/relay-logo.svg" width="36" height="36" alt="">
+          <span class="type-headline-sm">Relay</span>
+        </a>
+        <h1 class="type-headline-lg" style="margin-top:4px;">Join a Session</h1>
+        <p id="join-session-subtitle" class="type-body-md text-muted">Enter the code shown on your classroom screen to participate in live Polls and Q&amp;A.</p>
+      </div>
+
+      <div id="join-error-banner" class="is-hidden"></div>
+      <div id="join-session-preview" class="is-hidden"></div>
+
+      <!-- Join Form -->
+      <form id="student-join-form" style="display:flex;flex-direction:column;gap:16px;" novalidate>
+        <label class="field">
+          <span class="field-label">Session Code</span>
+          <input
+            id="join-code-input"
+            type="text"
+            class="input input-code"
+            value=""
+            placeholder="e.g., K7M-4P9"
+            maxlength="16"
+            autocomplete="off"
+            required
+          >
+        </label>
+
+        <label class="field">
+          <span class="field-label" id="join-name-label">Display Name <span class="text-muted" style="font-weight:400;">(Optional)</span></span>
+          <input
+            id="join-name-input"
+            type="text"
+            class="input"
+            placeholder="e.g., Alex Rivera"
+            maxlength="80"
+          >
+          <span id="join-name-hint" class="field-hint">Leave blank to participate anonymously if enabled by the Host.</span>
+        </label>
+
+        <button type="submit" id="join-submit-btn" class="btn btn-primary btn-lg btn-block" style="margin-top:4px;">
+          <span>Join Session</span>
+          <span class="material-symbols-outlined icon-20" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- QR Code Guidance -->
+      <div class="qr-hint-box">
+        <span class="qr-hint-icon">
+          <span class="material-symbols-outlined icon-20" aria-hidden="true">qr_code_scanner</span>
+        </span>
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span class="type-label-md">Prefer scanning?</span>
+          <p class="type-label-md text-muted" style="font-weight:400;">Point your phone camera at the QR code on the projector screen to join instantly without typing.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="type-label-md text-muted" style="text-align:center;">
+      <a href="../index.html" style="text-decoration:underline;">Relay</a> • Connect. Ask. Interact.
+    </p>
+  </main>
+
+  <script type="module" src="../js/pages/student-join.js"></script>
+</body>
+</html>

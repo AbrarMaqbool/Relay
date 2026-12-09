@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Create Session &amp; Poll Builder</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/host.css">
+  <link rel="stylesheet" href="../css/pages/builder.css">
+</head>
+<body class="host-layout">
+  <aside id="host-sidebar-mount"></aside>
+
+  <div class="host-main-wrap">
+    <header id="host-mobile-bar-mount"></header>
+
+    <main class="host-main host-main--narrow">
+      <div class="page-header-row">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h1 id="builder-page-title" class="type-headline-lg">Create Session &amp; Poll Builder</h1>
+            <span id="builder-session-code-pill" class="code-pill is-hidden"></span>
+          </div>
+          <p class="type-body-lg text-muted">Configure your classroom Session details and build interactive Polls or Q&amp;A prompts.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button type="button" id="builder-preview-qr-btn" class="btn btn-secondary">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">qr_code_2</span>
+            <span>Preview QR</span>
+          </button>
+          <button type="button" id="builder-save-draft-btn" class="btn btn-secondary">Save Draft</button>
+          <button type="button" id="builder-publish-session-btn" class="btn btn-primary">
+            <span class="material-symbols-outlined icon-20" aria-hidden="true">rocket_launch</span>
+            <span>Publish Session</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="builder-validation-alert" class="is-hidden"></div>
+
+      <div class="builder-grid">
+        <!-- Left Column: Session Details & Settings (Connected to Module 3 REST API) -->
+        <section class="card card-pad-lg builder-session-col" style="display:flex;flex-direction:column;gap:16px;">
+          <h2 class="type-headline-sm">Session Details</h2>
+
+          <label class="field">
+            <span class="field-label">Session Title <span class="text-error">*</span></span>
+            <input type="text" id="session-title-input" class="input" placeholder="e.g. CS-301: TCP &amp; Congestion Control" required>
+            <span id="session-title-error" class="field-error is-hidden"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Description</span>
+            <textarea id="session-desc-input" rows="3" class="textarea" placeholder="Optional lecture topic or instructions for students"></textarea>
+            <span id="session-desc-error" class="field-error is-hidden"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Session Type</span>
+            <select id="session-mode-select" class="select">
+              <option value="polls_and_qa" selected>Live Polls + Student Q&amp;A</option>
+              <option value="polls_only">Multiple Choice Polls Only</option>
+              <option value="qa_only">Open-Ended Q&amp;A Only</option>
+            </select>
+          </label>
+
+          <div class="builder-section-divider">
+            <h3 class="type-title-md">Session Settings</h3>
+
+            <label class="toggle-row">
+              <span style="display:flex;flex-direction:column;">
+                <span class="type-label-lg">Allow Anonymous Joining</span>
+                <span class="field-hint">Participants can join without entering a display name.</span>
+              </span>
+              <input type="checkbox" id="setting-anon-join" class="checkbox" checked>
+            </label>
+
+            <label class="toggle-row">
+              <span style="display:flex;flex-direction:column;">
+                <span class="type-label-lg">Show Results Automatically</span>
+                <span class="field-hint">Display live bar chart to Participants after voting.</span>
+              </span>
+              <input type="checkbox" id="setting-auto-results" class="checkbox">
+            </label>
+          </div>
+        </section>
+
+        <!-- Right Column: Poll & Open-Ended Question Builder (UI Preview until Modules 6-7) -->
+        <section class="card card-pad-lg builder-poll-col" style="display:flex;flex-direction:column;gap:20px;">
+          <div class="builder-tabs-row">
+            <div class="segmented-tabs" role="tablist" aria-label="Activity Builder Type">
+              <button type="button" id="tab-mcq" role="tab" aria-selected="true" class="segmented-tab is-active">Multiple Choice Poll (MCQ)</button>
+              <button type="button" id="tab-open" role="tab" aria-selected="false" class="segmented-tab">Open-Ended Question</button>
+            </div>
+            <span id="builder-question-counter" class="type-label-md text-muted">Poll 1 of 3</span>
+          </div>
+
+          <div id="panel-mcq" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="poll-queue-strip" id="poll-queue-strip" aria-label="Draft Poll Queue"></div>
+
+            <label class="field">
+              <span class="field-label">Poll Question</span>
+              <input type="text" id="poll-question-input" class="input" value="">
+            </label>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <span class="field-label">Answer Options (min 2, max 6)</span>
+              <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="toggle-correct-answer" class="checkbox" checked>
+                <span class="type-label-md text-muted">Enable Correct Answer</span>
+              </label>
+            </div>
+
+            <div id="builder-options-list" class="builder-options-list"></div>
+
+            <div>
+              <button type="button" id="builder-add-option-btn" class="btn btn-secondary btn-sm">
+                <span class="material-symbols-outlined icon-18" aria-hidden="true">add</span>
+                <span>Add Option</span>
+              </button>
+            </div>
+
+            <div class="builder-two-col">
+              <label class="field">
+                <span class="field-label">Response Timer</span>
+                <select id="poll-timer-select" class="select">
+                  <option value="30">30 seconds</option>
+                  <option value="60" selected>60 seconds</option>
+                  <option value="90">90 seconds</option>
+                  <option value="0">No time limit</option>
+                </select>
+              </label>
+
+              <label class="toggle-row toggle-box">
+                <span class="type-label-md">Anonymous Responses</span>
+                <input type="checkbox" id="poll-anon-responses" class="checkbox" checked>
+              </label>
+            </div>
+          </div>
+
+          <div id="panel-open" class="is-hidden" style="display:flex;flex-direction:column;gap:16px;">
+            <label class="field">
+              <span class="field-label">Open-Ended Prompt</span>
+              <textarea id="qa-prompt-input" rows="3" class="textarea" placeholder="e.g., What part of TCP congestion control is still unclear?">What part of TCP congestion control or flow control would you like reviewed before the midterm?</textarea>
+            </label>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <label class="toggle-row toggle-box">
+                <span style="display:flex;flex-direction:column;">
+                  <span class="type-label-lg">Allow Anonymous Submissions</span>
+                  <span class="field-hint">Hide Participant names on the Q&amp;A board.</span>
+                </span>
+                <input type="checkbox" id="qa-allow-anon" class="checkbox" checked>
+              </label>
+
+              <label class="toggle-row toggle-box">
+                <span style="display:flex;flex-direction:column;">
+                  <span class="type-label-lg">Enable Student Voting</span>
+                  <span class="field-hint">Let Participants upvote peer questions.</span>
+                </span>
+                <input type="checkbox" id="qa-allow-voting" class="checkbox" checked>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Submission Moderation</span>
+              <select id="qa-moderation-select" class="select">
+                <option value="immediate" selected>Publish immediately to live board</option>
+                <option value="moderated">Hold for Host approval first</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="builder-bottom-bar">
+            <span class="type-label-md text-muted">Save Polls to your Session before publishing or opening Live Control.</span>
+            <button type="button" id="builder-save-poll-btn" class="btn btn-primary">Save Poll</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/builder.js"></script>
+</body>
+</html>

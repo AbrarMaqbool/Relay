@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Session Results & Analytics (Screen 8)
+   ========================================================================== */
+
+.results-poll-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .results-poll-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.results-poll-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.results-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

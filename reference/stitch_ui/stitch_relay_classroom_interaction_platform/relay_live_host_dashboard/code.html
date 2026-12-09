@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Live Host Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Live Session Top Control Header -->
+  <header class="bg-surface border-b border-borders sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="flex items-center gap-2 text-muted-text hover:text-dark-text transition-colors" aria-label="Back to Dashboard">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">CS-301: TCP &amp; Congestion Control</h1>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-container text-on-mint-container whitespace-nowrap shrink-0">
+              <span class="w-2 h-2 rounded-full bg-mint-text" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Now</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-label-md text-muted-text">
+            <span class="flex items-center gap-1 text-mint-text">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">wifi</span>
+              WebSocket Active • Real-time sync
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Join Code, QR Code & Participant Count -->
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex items-center gap-3 px-3 py-1.5 rounded-md bg-light-background border border-borders">
+          <!-- Crisp Inline SVG QR Code -->
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="Session QR Code" class="bg-white p-0.5 rounded-sm border border-borders">
+            <rect x="2" y="2" width="10" height="10" stroke="#202534" stroke-width="2" fill="none"></rect>
+            <rect x="5" y="5" width="4" height="4" fill="#202534"></rect>
+            <rect x="24" y="2" width="10" height="10" stroke="#202534" stroke-width="2" fill="none"></rect>
+            <rect x="27" y="5" width="4" height="4" fill="#202534"></rect>
+            <rect x="2" y="24" width="10" height="10" stroke="#202534" stroke-width="2" fill="none"></rect>
+            <rect x="5" y="27" width="4" height="4" fill="#202534"></rect>
+            <rect x="15" y="4" width="3" height="3" fill="#202534"></rect>
+            <rect x="19" y="8" width="3" height="3" fill="#202534"></rect>
+            <rect x="15" y="15" width="6" height="6" fill="#4059AD"></rect>
+            <rect x="24" y="16" width="4" height="3" fill="#202534"></rect>
+            <rect x="15" y="25" width="4" height="4" fill="#202534"></rect>
+            <rect x="24" y="24" width="5" height="5" fill="#202534"></rect>
+            <rect x="30" y="30" width="4" height="4" fill="#202534"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-muted-text">Join Code</span>
+            <span class="font-mono text-title-md text-primary-blue font-bold tabular-nums">CS-4029</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 px-3 py-2 rounded-md bg-primary-tint text-on-primary-container tabular-nums">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+          <span class="font-label text-label-lg">84</span>
+          <span class="font-body text-label-md">online</span>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-error-dark text-on-error-dark hover:opacity-90 transition-opacity font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span>
+          End Session
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Control Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <!-- Left / Main Area: Active Poll & Live Results -->
+    <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+      <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded bg-primary-tint text-on-primary-container font-label text-label-sm">Poll 1 of 3</span>
+            <span id="poll-status-pill" class="px-2.5 py-1 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">Accepting Responses</span>
+          </div>
+          <span class="font-mono text-label-md text-dark-text tabular-nums">82 / 84 responses (97.6%)</span>
+        </div>
+
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-text">
+          Which TCP mechanism halves the congestion window (cwnd) upon a triple duplicate ACK?
+        </h2>
+
+        <!-- Horizontal Bar Chart Results -->
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Option A -->
+          <div class="flex flex-col gap-1.5 p-3 rounded-md border border-borders bg-surface-subtle">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center">A</span>
+                <span class="font-body text-title-md text-dark-text">Slow Start</span>
+              </div>
+              <span class="font-label text-label-lg text-muted-text tabular-nums">8 votes (10%)</span>
+            </div>
+            <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full transition-all duration-bar-update" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <!-- Option B (Correct Answer) -->
+          <div id="correct-option-row" class="flex flex-col gap-1.5 p-3 rounded-md border border-borders bg-surface-subtle transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded bg-primary-tint text-on-primary-container font-label text-label-md flex items-center justify-center">B</span>
+                <span class="font-body text-title-md text-dark-text">Fast Recovery (TCP Reno)</span>
+                <span id="correct-badge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  Correct Answer
+                </span>
+              </div>
+              <span class="font-label text-label-lg text-primary-blue tabular-nums">54 votes (66%)</span>
+            </div>
+            <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+              <div id="correct-bar" class="h-full bg-primary-blue rounded-full transition-all duration-bar-update" style="width: 66%;"></div>
+            </div>
+          </div>
+
+          <!-- Option C -->
+          <div class="flex flex-col gap-1.5 p-3 rounded-md border border-borders bg-surface-subtle">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center">C</span>
+                <span class="font-body text-title-md text-dark-text">Additive Increase</span>
+              </div>
+              <span class="font-label text-label-lg text-muted-text tabular-nums">14 votes (17%)</span>
+            </div>
+            <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full transition-all duration-bar-update" style="width: 17%;"></div>
+            </div>
+          </div>
+
+          <!-- Option D -->
+          <div class="flex flex-col gap-1.5 p-3 rounded-md border border-borders bg-surface-subtle">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded bg-light-background text-dark-text font-label text-label-md flex items-center justify-center">D</span>
+                <span class="font-body text-title-md text-dark-text">Stop-and-Wait ARQ</span>
+              </div>
+              <span class="font-label text-label-lg text-muted-text tabular-nums">6 votes (7%)</span>
+            </div>
+            <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full transition-all duration-bar-update" style="width: 7%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Host Controls -->
+        <div class="pt-gutter-md border-t border-borders flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="togglePollState(true)" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              Publish Poll
+            </button>
+            <button type="button" onclick="togglePollState(false)" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded border border-borders bg-surface text-dark-text hover:bg-surface-muted transition-colors font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+              Close Poll
+            </button>
+            <button type="button" id="reveal-btn" onclick="toggleReveal()" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-warm-yellow text-on-warm-yellow hover:opacity-95 transition-opacity font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              Reveal Correct Answer
+            </button>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded border border-borders bg-surface text-primary-blue hover:bg-primary-tint transition-colors font-label text-label-md">
+            Next Question
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Panel: Q&A Management -->
+    <aside class="lg:col-span-5 bg-surface border border-borders rounded-lg shadow-sm flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-borders flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Student Q&amp;A</h2>
+          <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-primary-tint text-on-primary-container font-label text-label-sm tabular-nums">4</span>
+        </div>
+        <span class="font-label text-label-md text-muted-text">Sorted by Upvotes</span>
+      </div>
+
+      <div class="divide-y divide-borders" id="qa-list">
+        <!-- Pinned Question -->
+        <article class="p-gutter-md bg-yellow-tint/40 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-yellow-container text-on-yellow-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">push_pin</span>
+                Pinned
+              </span>
+              <span class="font-label text-label-md text-muted-text">Anonymous • 2m ago</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface border border-borders font-label text-label-md text-primary-blue tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+              19
+            </span>
+          </div>
+          <p class="font-body text-body-md text-dark-text">Why does TCP Tahoe reset cwnd to 1 MSS on a triple duplicate ACK instead of halving it like Reno?</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="markAnswered(this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-borders bg-surface text-dark-text hover:bg-mint-tint hover:text-mint-text font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              Mark Answered
+            </button>
+            <button type="button" aria-label="Unpin question" class="p-1.5 rounded border border-borders bg-surface text-primary-blue hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">push_pin</span>
+            </button>
+            <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete question" class="p-1.5 rounded border border-borders bg-surface text-error hover:bg-error-tint transition-colors ml-auto">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Question 2 -->
+        <article class="p-gutter-md flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-muted-text">Maya Lin • 4m ago</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-subtle border border-borders font-label text-label-md text-dark-text tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+              14
+            </span>
+          </div>
+          <p class="font-body text-body-md text-dark-text">In real-world Linux kernels, is CUBIC or BBR used more often than Reno today?</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="markAnswered(this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-borders bg-surface text-dark-text hover:bg-mint-tint hover:text-mint-text font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+              Mark Answered
+            </button>
+            <button type="button" aria-label="Pin question" class="p-1.5 rounded border border-borders bg-surface text-muted-text hover:text-primary-blue hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">push_pin</span>
+            </button>
+            <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete question" class="p-1.5 rounded border border-borders bg-surface text-error hover:bg-error-tint transition-colors ml-auto">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Question 3 (Answered) -->
+        <article class="p-gutter-md bg-surface-subtle flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">Answered</span>
+              <span class="font-label text-label-md text-muted-text">Jordan Patel • 9m ago</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface border border-borders font-label text-label-md text-muted-text tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+              8
+            </span>
+          </div>
+          <p class="font-body text-body-md text-muted-text">Will RTT estimation using EWMA be covered on Friday&#39;s midterm?</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="this.closest(&#39;article&#39;).remove()" aria-label="Delete question" class="p-1.5 rounded border border-borders bg-surface text-error hover:bg-error-tint transition-colors ml-auto">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    let revealed = false;
+    function toggleReveal() {
+      revealed = !revealed;
+      const badge = document.getElementById('correct-badge');
+      const row = document.getElementById('correct-option-row');
+      const bar = document.getElementById('correct-bar');
+      const btn = document.getElementById('reveal-btn');
+      if (revealed) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        row.classList.add('border-mint-text', 'bg-mint-tint');
+        bar.classList.replace('bg-primary-blue', 'bg-mint-text');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_off</span> Hide Correct Answer';
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        row.classList.remove('border-mint-text', 'bg-mint-tint');
+        bar.classList.replace('bg-mint-text', 'bg-primary-blue');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span> Reveal Correct Answer';
+      }
+    }
+    function togglePollState(isLive) {
+      const pill = document.getElementById('poll-status-pill');
+      if (isLive) {
+        pill.textContent = 'Accepting Responses';
+        pill.className = 'px-2.5 py-1 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm';
+      } else {
+        pill.textContent = 'Poll Closed';
+        pill.className = 'px-2.5 py-1 rounded-full bg-error-tint text-error-text font-label text-label-sm';
+      }
+    }
+    function markAnswered(btn) {
+      btn.textContent = 'Answered';
+      btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm';
+      btn.disabled = true;
+    }
+  </script>
+
+
+</body></html>

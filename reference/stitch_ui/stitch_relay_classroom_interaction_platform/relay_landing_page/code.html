@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Make Every Classroom Interactive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-dark-text font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-borders">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue rounded">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Relay</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#features" class="font-label text-label-lg text-muted-text hover:text-primary-blue transition-colors duration-state-change">Features</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-muted-text hover:text-primary-blue transition-colors duration-state-change">How It Works</a>
+        <a href="#about" class="font-label text-label-lg text-muted-text hover:text-primary-blue transition-colors duration-state-change">About</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#" class="inline-flex items-center justify-center px-gutter-md py-2 rounded text-dark-text hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Log In</span>
+        </a>
+        <a href="#" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors duration-state-change shadow-sm whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-light-background border-b border-borders py-section lg:py-20">
+      <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-mint-container text-on-mint-container">
+            <span class="w-2 h-2 rounded-full bg-mint-text" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Connect. Ask. Interact.</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-text text-balance">
+            Make Every Classroom Interactive.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text text-pretty max-w-prose">
+            Create live polls, collect questions, and engage students in real time. One platform to make every voice heard.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started Free</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface border border-borders text-dark-text hover:bg-surface-muted transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary-blue" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">See How It Works</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm text-muted-text">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-mint-text" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">No student app download</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-mint-text" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Instant WebSocket sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Mockup: Teacher Live Poll Dashboard + Student Mobile Phone -->
+        <div class="lg:col-span-7 relative">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+            <!-- Host Dashboard Mockup -->
+            <div class="md:col-span-8 bg-surface border border-borders rounded-lg shadow-md overflow-hidden">
+              <div class="px-gutter-md py-3 bg-surface-subtle border-b border-borders flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-container text-on-mint-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-mint-text" aria-hidden="true"></span>
+                    <span class="font-label text-label-sm">Live</span>
+                  </span>
+                  <span class="font-label text-label-md text-dark-text">CS-301: Computer Networks</span>
+                </div>
+                <span class="font-mono text-label-md text-primary-blue bg-primary-tint px-2 py-0.5 rounded-sm tabular-nums">CS-4029</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm text-muted-text">Active Poll • 82 responses</span>
+                  <h2 class="font-headline text-title-lg text-dark-text mt-1">Which TCP mechanism halves cwnd on a triple duplicate ACK?</h2>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between text-body-md">
+                      <span class="text-dark-text font-medium">B. Fast Recovery (TCP Reno)</span>
+                      <span class="font-label text-label-md text-primary-blue tabular-nums">66%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+                      <div class="h-full bg-primary-blue rounded-full" style="width: 66%;"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between text-body-md">
+                      <span class="text-muted-text">C. Additive Increase</span>
+                      <span class="font-label text-label-md text-muted-text tabular-nums">17%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+                      <div class="h-full bg-secondary-blue rounded-full" style="width: 17%;"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between text-body-md">
+                      <span class="text-muted-text">A. Slow Start</span>
+                      <span class="font-label text-label-md text-muted-text tabular-nums">10%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+                      <div class="h-full bg-secondary-blue rounded-full" style="width: 10%;"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between text-body-md">
+                      <span class="text-muted-text">D. Stop-and-Wait ARQ</span>
+                      <span class="font-label text-label-md text-muted-text tabular-nums">7%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
+                      <div class="h-full bg-secondary-blue rounded-full" style="width: 7%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-borders flex items-center justify-between">
+                  <span class="font-label text-label-md text-mint-text flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+                    84 students online
+                  </span>
+                  <span class="px-3 py-1 rounded bg-primary-tint text-on-primary-container font-label text-label-sm">Reveal Answer</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student Mobile Phone Mockup -->
+            <div class="md:col-span-4 bg-surface border-2 border-dark-text rounded-xl shadow-md overflow-hidden">
+              <div class="bg-dark-text text-white px-gutter-md py-2 flex items-center justify-between">
+                <span class="font-label text-label-sm">Relay Student</span>
+                <span class="w-2 h-2 rounded-full bg-mint-green" aria-hidden="true"></span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-2.5">
+                <span class="font-label text-label-sm text-primary-blue">Live Poll</span>
+                <p class="font-headline text-label-lg text-dark-text">Which TCP mechanism halves cwnd?</p>
+                <div class="flex flex-col gap-2">
+                  <div class="px-3 py-2 rounded border border-borders text-label-md text-muted-text">A. Slow Start</div>
+                  <div class="px-3 py-2 rounded border-2 border-primary-blue bg-primary-tint text-on-primary-container font-label text-label-md flex items-center justify-between">
+                    <span>B. Fast Recovery</span>
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  </div>
+                  <div class="px-3 py-2 rounded border border-borders text-label-md text-muted-text">C. Additive Increase</div>
+                </div>
+                <div class="mt-1 py-2 rounded bg-primary-blue text-on-primary-blue text-center font-label text-label-md">
+                  Submit Answer
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-section lg:py-20 bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-blue">Platform Capabilities</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-text text-balance">
+            Everything you need to run a responsive lecture
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text">
+            Built for university classrooms, labs, and seminars where every second of attention matters.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-md bg-primary-tint text-primary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">poll</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Live Polls</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Launch multiple-choice checks with optional timers and correct-answer reveals to test comprehension mid-lecture.</p>
+          </article>
+
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-md bg-secondary-tint text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">forum</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Interactive Q&amp;A</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Collect student questions continuously, let peers upvote the best ones, and pin or mark items as answered.</p>
+          </article>
+
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-md bg-mint-tint text-mint-text flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bolt</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Real-Time Results</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Watch horizontal bar charts and response percentages update instantaneously over WebSockets as votes arrive.</p>
+          </article>
+
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-md bg-yellow-tint text-on-yellow-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">visibility_off</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Anonymous Participation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Allow students to answer polls and submit questions anonymously so shy learners speak up without hesitation.</p>
+          </article>
+
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-md bg-primary-tint text-primary-blue flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">qr_code_2</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">QR Code Joining</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Students scan the projector QR code or enter a short 6-character session code—no accounts or downloads needed.</p>
+          </article>
+
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <div class="w-11 h-11 rounded-md bg-secondary-tint text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">folder_managed</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text">Session Management</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Organize polls by course, review historical participation rates, and export clean CSV reports after class.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-section lg:py-20 bg-light-background border-t border-borders">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-blue">How It Works</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-text text-balance">
+            From setup to live insights in five simple steps
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="bg-surface border border-borders rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="w-8 h-8 rounded-full bg-primary-blue text-on-primary-blue font-label text-label-md flex items-center justify-center tabular-nums">1</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-text">Teacher creates a session</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Set up your lecture title, MCQ polls, and Q&amp;A settings in seconds.</p>
+          </div>
+          <div class="bg-surface border border-borders rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="w-8 h-8 rounded-full bg-primary-blue text-on-primary-blue font-label text-label-md flex items-center justify-center tabular-nums">2</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-text">Students join using a code or QR</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Participants scan the screen QR or type the short session code.</p>
+          </div>
+          <div class="bg-surface border border-borders rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="w-8 h-8 rounded-full bg-primary-blue text-on-primary-blue font-label text-label-md flex items-center justify-center tabular-nums">3</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-text">Teacher publishes a poll or question</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Push your active question live to every connected device at once.</p>
+          </div>
+          <div class="bg-surface border border-borders rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="w-8 h-8 rounded-full bg-primary-blue text-on-primary-blue font-label text-label-md flex items-center justify-center tabular-nums">4</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-text">Students participate</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Learners tap their answer or upvote peer questions from any phone or laptop.</p>
+          </div>
+          <div class="bg-surface border border-borders rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="w-8 h-8 rounded-full bg-mint-container text-on-mint-container font-label text-label-md flex items-center justify-center tabular-nums">5</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-text">Results appear instantly</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">Live charts update in real time so you can address misconceptions right away.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / CTA Band -->
+    <section id="about" class="py-section bg-surface border-t border-borders">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <div class="bg-primary-blue text-on-primary-blue rounded-xl p-gutter-xl lg:p-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-blue text-balance">
+              Ready to bring real-time interaction to your next lecture?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-primary-container">
+              Built for Computer Networks &amp; modern university classrooms—fast, lightweight, and reliable.
+            </p>
+          </div>
+          <a href="#" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-warm-yellow text-on-warm-yellow hover:opacity-95 transition-opacity duration-state-change shadow-sm shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started Free</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-borders py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-2.5">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <span class="font-headline text-title-md text-dark-text">Relay</span>
+        <span class="text-body-md text-muted-text">— Connect. Ask. Interact.</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg text-body-md text-muted-text">
+        <a href="#features" class="hover:text-primary-blue transition-colors">Features</a>
+        <a href="#how-it-works" class="hover:text-primary-blue transition-colors">How It Works</a>
+        <a href="#about" class="hover:text-primary-blue transition-colors">About</a>
+        <span>© 2026 Relay Platform</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

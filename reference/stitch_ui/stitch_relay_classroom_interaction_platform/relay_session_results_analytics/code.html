@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Session Results &amp; Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4059AD',
+        'on-primary': '#FFFFFF',
+        'primary-blue': '#4059AD',
+        'on-primary-blue': '#FFFFFF',
+        'primary-tint': '#EFF0FF',
+        'primary-container': '#DCE1FF',
+        'on-primary-container': '#03287C',
+        'primary-hover': '#254094',
+        'secondary-blue': '#6B9AC4',
+        'on-secondary-blue': '#001D32',
+        'secondary-tint': '#E7F2FF',
+        'secondary-container': '#CDE5FF',
+        'on-secondary-container': '#114A70',
+        'mint-green': '#97D8C4',
+        'on-mint-green': '#002019',
+        'mint-tint': '#F3FFF9',
+        'mint-container': '#AEF0DB',
+        'on-mint-container': '#035142',
+        'mint-text': '#276959',
+        'warm-yellow': '#F4B942',
+        'on-warm-yellow': '#271900',
+        'yellow-tint': '#FFEED8',
+        'yellow-container': '#FFDEA7',
+        'on-yellow-container': '#5E4200',
+        'light-background': '#EFF2F1',
+        'white': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#202534',
+        'surface-subtle': '#FAFDFC',
+        'surface-muted': '#EEF1F0',
+        'dark-text': '#202534',
+        'muted-text': '#5B5F5F',
+        'subtle-text': '#737B8C',
+        'borders': '#E3E7EC',
+        'border-strong': '#C4C7C6',
+        'error': '#CA4C4C',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-tint': '#FFEDEB',
+        'error-text': '#8B171F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'bar-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'bar-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'bar-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-dark-text font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Desktop Sidebar -->
+  <aside class="hidden lg:flex w-64 shrink-0 bg-surface border-r border-borders min-h-[1024px] flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="#" class="flex items-center gap-2.5 px-2">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4059AD"></rect>
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H22" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M13 21.5C13 17.9101 15.9101 15 19.5 15H22" stroke="#97D8C4" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="22" cy="10" r="2.25" fill="#F4B942"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-text leading-none">Relay</span>
+          <span class="font-label text-label-sm text-muted-text">Host Studio</span>
+        </div>
+      </a>
+
+      <nav aria-label="Host Navigation" class="flex flex-col gap-1.5">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cast_for_education</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">My Sessions</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Session</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-blue text-on-primary-blue">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Analytics</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted-text hover:bg-surface-muted hover:text-dark-text transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-borders">
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">EV</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-dark-text truncate">Dr. Elena Vance</span>
+          <span class="font-body text-label-md text-muted-text truncate">Computer Science</span>
+        </div>
+      </div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-muted-text hover:bg-error-tint hover:text-error-text transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-label-md text-primary-blue bg-primary-tint px-2 py-0.5 rounded-sm tabular-nums">CS-4029</span>
+            <span class="font-body text-label-md text-muted-text">Dec 5, 2026</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-text">Session Results &amp; Analytics</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text">CS-301: TCP &amp; Congestion Control — Post-session engagement summary</p>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary-blue text-on-primary-blue hover:bg-primary-hover transition-colors shadow-sm self-start sm:self-auto">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Export CSV</span>
+        </button>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section aria-label="Session Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-muted-text">Total Participants</span>
+            <span class="material-symbols-outlined text-primary-blue text-[22px]" aria-hidden="true">groups</span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-dark-text tabular-nums">84</p>
+            <p class="font-body text-body-md text-muted-text">Joined via code or QR</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-muted-text">Total Responses</span>
+            <span class="material-symbols-outlined text-secondary-blue text-[22px]" aria-hidden="true">how_to_vote</span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-dark-text tabular-nums">238</p>
+            <p class="font-body text-body-md text-muted-text">Across 3 live polls</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-muted-text">Poll Participation Rate</span>
+            <span class="material-symbols-outlined text-mint-text text-[22px]" aria-hidden="true">trending_up</span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-dark-text tabular-nums">94.4%</p>
+            <p class="font-body text-body-md text-mint-text">+6.2% vs course avg</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-muted-text">Questions Submitted</span>
+            <span class="material-symbols-outlined text-on-yellow-container text-[22px]" aria-hidden="true">forum</span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-dark-text tabular-nums">18</p>
+            <p class="font-body text-body-md text-muted-text">15 marked answered</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Individual Poll Result Charts -->
+      <section class="flex flex-col gap-gutter-lg">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-text">Individual Poll Answer Distribution</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Poll 1 Chart -->
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-primary-tint text-on-primary-container font-label text-label-sm">Poll 1</span>
+              <span class="font-label text-label-md text-muted-text tabular-nums">82 responses (97.6%)</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-dark-text">Which TCP mechanism halves cwnd upon a triple duplicate ACK?</h3>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-dark-text font-medium flex items-center gap-1.5">
+                    B. Fast Recovery (TCP Reno)
+                    <span class="px-2 py-0.5 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">Correct</span>
+                  </span>
+                  <span class="font-label text-label-md text-mint-text tabular-nums">54 (66%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-mint-text rounded-full" style="width: 66%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-muted-text">C. Additive Increase</span>
+                  <span class="font-label text-label-md text-muted-text tabular-nums">14 (17%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary-blue rounded-full" style="width: 17%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-muted-text">A. Slow Start</span>
+                  <span class="font-label text-label-md text-muted-text tabular-nums">8 (10%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary-blue rounded-full" style="width: 10%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-muted-text">D. Stop-and-Wait ARQ</span>
+                  <span class="font-label text-label-md text-muted-text tabular-nums">6 (7%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary-blue rounded-full" style="width: 7%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Poll 2 Chart -->
+          <article class="bg-surface border border-borders rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-primary-tint text-on-primary-container font-label text-label-sm">Poll 2</span>
+              <span class="font-label text-label-md text-muted-text tabular-nums">78 responses (92.9%)</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-dark-text">During Slow Start, how does cwnd grow per RTT before reaching ssthresh?</h3>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-dark-text font-medium flex items-center gap-1.5">
+                    A. Doubles exponentially
+                    <span class="px-2 py-0.5 rounded-full bg-mint-container text-on-mint-container font-label text-label-sm">Correct</span>
+                  </span>
+                  <span class="font-label text-label-md text-mint-text tabular-nums">61 (78%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-mint-text rounded-full" style="width: 78%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-muted-text">B. Increases by +1 MSS linearly</span>
+                  <span class="font-label text-label-md text-muted-text tabular-nums">12 (15%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary-blue rounded-full" style="width: 15%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-md">
+                  <span class="text-muted-text">C. Remains constant</span>
+                  <span class="font-label text-label-md text-muted-text tabular-nums">5 (7%)</span>
+                </div>
+                <div class="w-full h-3 bg-surface-muted rounded-full overflow-hidden">
+                  <div class="h-full bg-secondary-blue rounded-full" style="width: 7%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Session Results &amp; Analytics</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/host.css">
+  <link rel="stylesheet" href="../css/pages/results.css">
+</head>
+<body class="host-layout">
+  <aside id="host-sidebar-mount"></aside>
+
+  <div class="host-main-wrap">
+    <header id="host-mobile-bar-mount"></header>
+
+    <main class="host-main">
+      <!-- Header -->
+      <div class="page-header-row">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="results-session-code" class="code-pill">CS-4029</span>
+            <span id="results-session-date" class="type-label-md text-muted">Dec 5, 2026</span>
+          </div>
+          <h1 class="type-headline-lg">Session Results &amp; Analytics</h1>
+          <p id="results-session-subtitle" class="type-body-lg text-muted">CS-301: TCP &amp; Congestion Control — Post-session engagement summary</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <a href="./index.html" class="btn btn-secondary">Back to Dashboard</a>
+          <button type="button" id="results-export-csv-btn" class="btn btn-primary">
+            <span class="material-symbols-outlined icon-20" aria-hidden="true">download</span>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview State Helper -->
+      <div class="preview-bar" aria-label="Analytics Preview States">
+        <span><strong>UI Preview Mode:</strong> Switch between populated Session analytics and zero-response empty state.</span>
+        <div class="preview-bar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-results-state="ready">Populated</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-results-state="empty">Empty State</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <section aria-label="Session Metrics" id="results-kpi-grid" class="kpi-grid"></section>
+
+      <!-- Individual Poll Distributions -->
+      <section style="display:flex;flex-direction:column;gap:20px;">
+        <h2 class="type-headline-sm">Individual Poll Answer Distribution</h2>
+        <div id="results-poll-grid" class="results-poll-grid"></div>
+      </section>
+
+      <!-- Q&A Summary Section (PRD FR-AN-04) -->
+      <section style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h2 class="type-headline-sm">Q&amp;A Question &amp; Vote Summary</h2>
+          <span id="results-qa-count" class="type-label-md text-muted"></span>
+        </div>
+        <div id="results-qa-list" class="results-qa-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/results.js"></script>
+</body>
+</html>

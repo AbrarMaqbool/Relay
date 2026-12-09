@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Host Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/host.css">
+</head>
+<body class="host-layout">
+  <aside id="host-sidebar-mount"></aside>
+
+  <div class="host-main-wrap">
+    <header id="host-mobile-bar-mount"></header>
+
+    <main class="host-main">
+      <!-- Page Header -->
+      <div class="page-header-row">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <h1 class="type-headline-lg">Welcome back!</h1>
+          <p class="type-body-lg text-muted">Manage your live classroom Sessions, Polls, and Participant Q&amp;A.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button type="button" id="host-recover-session-btn" class="btn btn-secondary">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">key</span>
+            <span>Recover Session</span>
+          </button>
+          <a href="./builder.html" class="btn btn-primary btn-lg">
+            <span class="material-symbols-outlined icon-20" aria-hidden="true">add</span>
+            <span>Create New Session</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="host-dashboard-error" class="is-hidden"></div>
+
+      <!-- Summary Metric Cards -->
+      <section aria-label="Summary Metrics" id="host-kpi-grid" class="kpi-grid"></section>
+
+      <!-- Quick Action Card + Recent Sessions Table -->
+      <div class="dashboard-split">
+        <article class="card card-pad-lg dashboard-quick" data-component-id="card-action" style="display:flex;flex-direction:column;gap:16px;">
+          <header style="display:flex;flex-direction:column;gap:4px;">
+            <span class="badge badge-warning" style="align-self:flex-start;">Quick Start</span>
+            <h2 class="type-headline-sm" style="margin-top:4px;">Launch an Activity</h2>
+            <p class="type-body-md text-muted">Start a quick classroom Poll or open an audience Q&amp;A board for your next lecture.</p>
+          </header>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a href="./builder.html?mode=mcq" class="quick-action-btn">
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span class="quick-action-icon quick-action-icon--primary">
+                  <span class="material-symbols-outlined icon-20" aria-hidden="true">ballot</span>
+                </span>
+                <span style="display:flex;flex-direction:column;">
+                  <span class="type-label-lg">Create a Quick Poll</span>
+                  <span class="type-label-md text-muted">MCQ with live bar results</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined icon-20 text-muted" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="./builder.html?mode=open" class="quick-action-btn quick-action-btn--secondary">
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span class="quick-action-icon quick-action-icon--secondary">
+                  <span class="material-symbols-outlined icon-20" aria-hidden="true">question_answer</span>
+                </span>
+                <span style="display:flex;flex-direction:column;">
+                  <span class="type-label-lg">Start Q&amp;A Session</span>
+                  <span class="type-label-md text-muted">Upvoted participant questions</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined icon-20 text-muted" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </article>
+
+        <section class="card dashboard-recent" style="overflow:hidden;">
+          <div class="card-header">
+            <h2 class="type-headline-sm">Recent Sessions</h2>
+            <div class="dropdown" data-dropdown>
+              <button type="button" class="btn btn-secondary btn-sm" data-dropdown-trigger aria-haspopup="menu">
+                <span id="sessions-filter-label">All Statuses</span>
+                <span class="material-symbols-outlined icon-16" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="dropdown-menu" role="menu">
+                <button type="button" class="dropdown-item is-selected" data-session-filter="all">All Statuses</button>
+                <button type="button" class="dropdown-item" data-session-filter="active">Live</button>
+                <button type="button" class="dropdown-item" data-session-filter="draft">Draft</button>
+                <button type="button" class="dropdown-item" data-session-filter="closed">Closed</button>
+                <button type="button" class="dropdown-item" data-session-filter="completed">Ended</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="recent-sessions-container"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/host-dashboard.js"></script>
+</body>
+</html>

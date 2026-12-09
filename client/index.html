@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Make Every Classroom Interactive</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages/landing.css">
+</head>
+<body class="landing-body">
+
+  <header class="landing-header">
+    <div class="container-landing landing-header-inner">
+      <a href="./index.html" class="brand-link" aria-label="Relay Home">
+        <img src="./assets/relay-logo.svg" width="32" height="32" alt="">
+        <span class="type-title-lg">Relay</span>
+      </a>
+
+      <nav aria-label="Primary" class="landing-nav">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="landing-header-actions">
+        <a href="./participant/join.html" class="btn btn-ghost">Join Session</a>
+        <a href="./host/index.html" class="btn btn-primary">Host Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container-landing hero-grid">
+        <div class="hero-copy">
+          <div class="badge badge-live" style="align-self:flex-start;">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Connect. Ask. Interact.</span>
+          </div>
+
+          <h1 class="type-display-lg">Make Every Classroom Interactive.</h1>
+
+          <p class="type-body-lg text-muted" style="max-width:54ch;">
+            Create live polls, collect questions, and engage students in real time. One platform to make every voice heard.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="./host/index.html" class="btn btn-primary btn-lg">
+              <span>Start a Session</span>
+              <span class="material-symbols-outlined icon-18" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary btn-lg">
+              <span class="material-symbols-outlined icon-18 text-primary" aria-hidden="true">play_circle</span>
+              <span>See How It Works</span>
+            </a>
+          </div>
+
+          <!-- Inline Participant Quick-Join Form (PRD FR-LP-05) -->
+          <form id="landing-quick-join-form" class="hero-quick-join" novalidate>
+            <label for="landing-join-code" class="sr-only">Enter Session Code</label>
+            <input
+              id="landing-join-code"
+              type="text"
+              class="input"
+              placeholder="Enter Session Code (e.g. CS-4029)"
+              maxlength="12"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-tint">
+              <span>Join as Participant</span>
+              <span class="material-symbols-outlined icon-18" aria-hidden="true">login</span>
+            </button>
+          </form>
+          <p id="landing-join-error" class="field-error is-hidden" role="alert"></p>
+
+          <div class="hero-trust-row">
+            <div class="hero-trust-item">
+              <span class="material-symbols-outlined icon-18 text-mint" aria-hidden="true">check_circle</span>
+              <span class="type-body-md">No student app download</span>
+            </div>
+            <div class="hero-trust-item">
+              <span class="material-symbols-outlined icon-18 text-mint" aria-hidden="true">check_circle</span>
+              <span class="type-body-md">Instant WebSocket sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Preview Mockup (Host + Participant Phone) -->
+        <div class="hero-mockup">
+          <div class="mockup-grid">
+            <div class="mockup-host-card" aria-hidden="true">
+              <div class="mockup-host-bar">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="badge badge-live" style="padding:2px 10px;">
+                    <span class="badge-dot"></span>
+                    <span>Live</span>
+                  </span>
+                  <span class="type-label-md">CS-301: Computer Networks</span>
+                </div>
+                <span class="code-pill">CS-4029</span>
+              </div>
+              <div class="mockup-host-body">
+                <div>
+                  <span class="type-label-sm text-muted">Active Poll • 82 responses</span>
+                  <h2 class="type-title-lg" style="margin-top:4px;">Which TCP mechanism halves cwnd on a triple duplicate ACK?</h2>
+                </div>
+                <div id="landing-hero-bars"></div>
+                <div class="mockup-host-footer">
+                  <span class="type-label-md text-mint" style="display:inline-flex;align-items:center;gap:4px;">
+                    <span class="material-symbols-outlined icon-16">group</span>
+                    <span>84 participants online</span>
+                  </span>
+                  <span class="badge badge-primary">Reveal Answer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mockup-phone-card" aria-hidden="true">
+              <div class="mockup-phone-bar">
+                <span class="type-label-sm">Relay Participant</span>
+                <span class="badge-dot" style="color:var(--color-mint);"></span>
+              </div>
+              <div class="mockup-phone-body">
+                <span class="type-label-sm text-primary">Live Poll</span>
+                <p class="type-label-lg">Which TCP mechanism halves cwnd?</p>
+                <div class="mockup-opt">A. Slow Start</div>
+                <div class="mockup-opt mockup-opt--active">
+                  <span>B. Fast Recovery</span>
+                  <span class="material-symbols-outlined icon-16 is-filled">check_circle</span>
+                </div>
+                <div class="mockup-opt">C. Additive Increase</div>
+                <div class="btn btn-primary btn-sm btn-block" style="margin-top:4px;">Submit Answer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="landing-section">
+      <div class="container-landing">
+        <div class="section-intro">
+          <span class="type-label-md text-primary">Platform Capabilities</span>
+          <h2 class="type-headline-lg">Everything you need to run a responsive lecture</h2>
+          <p class="type-body-lg text-muted">Built for university classrooms, labs, and seminars where every second of attention matters.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="feature-icon-box feature-icon--primary">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">poll</span>
+            </div>
+            <h3 class="type-title-lg">Live Polls</h3>
+            <p class="type-body-md text-muted">Launch multiple-choice checks with optional timers and correct-answer reveals to test comprehension mid-lecture.</p>
+          </article>
+
+          <article class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="feature-icon-box feature-icon--secondary">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">forum</span>
+            </div>
+            <h3 class="type-title-lg">Interactive Q&amp;A</h3>
+            <p class="type-body-md text-muted">Collect participant questions continuously, let peers upvote top questions, and pin or mark items as answered.</p>
+          </article>
+
+          <article class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="feature-icon-box feature-icon--mint">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">bolt</span>
+            </div>
+            <h3 class="type-title-lg">Real-Time Results</h3>
+            <p class="type-body-md text-muted">Watch horizontal bar charts and response percentages update instantaneously over WebSockets as votes arrive.</p>
+          </article>
+
+          <article class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="feature-icon-box feature-icon--yellow">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">visibility_off</span>
+            </div>
+            <h3 class="type-title-lg">Anonymous Participation</h3>
+            <p class="type-body-md text-muted">Allow participants to answer polls and submit questions anonymously so everyone participates without hesitation.</p>
+          </article>
+
+          <article class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="feature-icon-box feature-icon--primary">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">qr_code_2</span>
+            </div>
+            <h3 class="type-title-lg">QR Code Joining</h3>
+            <p class="type-body-md text-muted">Participants scan the projector QR code or enter a short Session code—no accounts or app installs needed.</p>
+          </article>
+
+          <article class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="feature-icon-box feature-icon--secondary">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">folder_managed</span>
+            </div>
+            <h3 class="type-title-lg">Session Management</h3>
+            <p class="type-body-md text-muted">Organize polls per Session, review historical participation rates, and export clean CSV reports after class.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="landing-section landing-section--alt">
+      <div class="container-landing">
+        <div class="section-intro">
+          <span class="type-label-md text-primary">How It Works</span>
+          <h2 class="type-headline-lg">From setup to live insights in five simple steps</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <span class="step-badge tabular-nums">1</span>
+            <h3 class="type-title-md">Host creates a Session</h3>
+            <p class="type-body-md text-muted">Set up your lecture title, MCQ polls, and Q&amp;A settings in seconds.</p>
+          </div>
+          <div class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <span class="step-badge tabular-nums">2</span>
+            <h3 class="type-title-md">Participants join via code or QR</h3>
+            <p class="type-body-md text-muted">Participants scan the screen QR or type the short Session code.</p>
+          </div>
+          <div class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <span class="step-badge tabular-nums">3</span>
+            <h3 class="type-title-md">Host publishes a Poll or Q&amp;A</h3>
+            <p class="type-body-md text-muted">Push your active question live to every connected device at once.</p>
+          </div>
+          <div class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <span class="step-badge tabular-nums">4</span>
+            <h3 class="type-title-md">Participants respond &amp; upvote</h3>
+            <p class="type-body-md text-muted">Learners tap their answer or upvote peer questions from any phone or laptop.</p>
+          </div>
+          <div class="card card-pad-lg" style="display:flex;flex-direction:column;gap:8px;">
+            <span class="step-badge step-badge--mint tabular-nums">5</span>
+            <h3 class="type-title-md">Results appear instantly</h3>
+            <p class="type-body-md text-muted">Live charts update in real time so you can address misconceptions right away.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="about" class="landing-section--cta">
+      <div class="container-landing">
+        <div class="cta-banner">
+          <div style="max-width:640px;display:flex;flex-direction:column;gap:8px;">
+            <h2 class="type-headline-md" style="color:var(--color-on-primary);">Ready to bring real-time interaction to your next lecture?</h2>
+            <p class="type-body-lg" style="color:var(--color-primary-container);">Built for Computer Networks &amp; modern university classrooms—fast, lightweight, and reliable on LAN or the web.</p>
+          </div>
+          <a href="./host/index.html" class="btn btn-warning btn-lg">
+            <span>Open Host Studio</span>
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="container-landing landing-footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./assets/relay-logo.svg" width="24" height="24" alt="">
+        <span class="type-title-md">Relay</span>
+        <span class="type-body-md text-muted">— Connect. Ask. Interact.</span>
+      </div>
+      <div class="landing-footer-links type-body-md">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="./host/index.html">Host Studio</a>
+        <a href="./participant/join.html">Join Session</a>
+        <span>© 2026 Relay Platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/pages/landing.js"></script>
+</body>
+</html>

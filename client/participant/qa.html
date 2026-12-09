@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Live Student Q&amp;A</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/participant.css">
+</head>
+<body class="participant-body">
+
+  <div class="participant-shell">
+    <header id="participant-header-mount"></header>
+
+    <main class="participant-main">
+      <div id="qa-status-banner" class="is-hidden"></div>
+
+      <!-- Question Submission Form -->
+      <form id="student-qa-form" class="card card-pad-md" style="display:flex;flex-direction:column;gap:12px;" novalidate>
+        <label class="field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="field-label">Ask the Host a Question</span>
+            <span id="qa-char-counter" class="type-label-sm text-muted tabular-nums">0 / 280</span>
+          </div>
+          <textarea
+            id="student-qa-input"
+            rows="2"
+            maxlength="280"
+            class="textarea"
+            placeholder="Type your question for the Host..."
+          ></textarea>
+        </label>
+
+        <div class="qa-composer-footer">
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="student-qa-anon" class="checkbox" checked>
+            <span class="type-label-md text-muted">Post anonymously</span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-sm">Send Question</button>
+        </div>
+      </form>
+
+      <!-- Sort Controls -->
+      <div class="qa-sort-row">
+        <span id="student-qa-total" class="type-label-md text-muted">3 Questions</span>
+        <div class="segmented-tabs" role="tablist" aria-label="Sort Questions">
+          <button type="button" id="qa-sort-popular" class="segmented-tab is-active" data-qa-sort="popular" role="tab" aria-selected="true" style="padding:4px 10px;">Most Popular</button>
+          <button type="button" id="qa-sort-newest" class="segmented-tab" data-qa-sort="newest" role="tab" aria-selected="false" style="padding:4px 10px;">Newest</button>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="student-qa-list" class="qa-feed-list"></div>
+
+      <!-- Preview State Helper -->
+      <div class="preview-bar" aria-label="Q&amp;A Preview States">
+        <span><strong>Preview State:</strong></span>
+        <div class="preview-bar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-qa-preview="ready">Populated</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-qa-preview="moderated">Moderated Notice</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-qa-preview="empty">Empty</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/student-qa.js"></script>
+</body>
+</html>

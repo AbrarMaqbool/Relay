@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Student Live Participation</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/relay-logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/participant.css">
+</head>
+<body class="participant-body">
+
+  <div class="participant-shell">
+    <header id="participant-header-mount"></header>
+
+    <main class="participant-main">
+      <div id="student-poll-banner" class="is-hidden"></div>
+      <section id="student-poll-stage"></section>
+
+      <!-- Module 1 Preview State Switcher -->
+      <div class="preview-bar" aria-label="Participant Poll State Preview">
+        <span><strong>Preview State:</strong></span>
+        <div class="preview-bar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-poll-preview="voting">Active</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-poll-preview="submitted">Submitted</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-poll-preview="revealed">Revealed</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-poll-preview="closed">Closed</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-poll-preview="waiting">Waiting</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-poll-preview="reconnecting">Reconnect</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/student-live.js"></script>
+</body>
+</html>
