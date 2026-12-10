@@ -677,11 +677,11 @@ export function createRelayWsServer({
     wss,
     connectionManager,
     getMetrics: () => connectionManager.getMetrics(),
-    shutdown() {
+    shutdown({ code = 1001, reason = 'Server shutting down' } = {}) {
       clearInterval(heartbeatTimer);
       for (const client of wss.clients) {
         if (client.readyState === WebSocket.OPEN || client.readyState === WebSocket.CONNECTING) {
-          client.close(1001, 'Server shutting down');
+          client.close(code, reason);
         }
       }
       return new Promise((resolve) => {

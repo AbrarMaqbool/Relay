@@ -1,0 +1,5 @@
+[build]
+  # Relay has no compile step: the frontend in client/ is plain HTML/CSS/JS and
+  # the Express + WebSocket backend runs on Netlify Server (netlify/server/).
+  command = "npm run build"
+  publish = "client"

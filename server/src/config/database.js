@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import pg from 'pg';
+import { getDatabase } from '@netlify/database';
 import { config } from './env.js';
 import { logger } from '../utils/logger.js';
 import { AppError } from '../utils/appError.js';
@@ -55,7 +56,9 @@ export function getPool(dbConfig = config.db) {
   }
 
   if (!activePool) {
-    activePool = new Pool(buildPoolOptions(dbConfig));
+    // Netlify Database: let @netlify/database pick the driver and TLS settings
+    activePool =
+      dbConfig.source === 'netlify' ? getDatabase().pool : new Pool(buildPoolOptions(dbConfig));
     activePool.on('error', (err) => {
       logger.error('Unexpected PostgreSQL pool error', {
         code: err.code || 'PG_POOL_ERROR',
