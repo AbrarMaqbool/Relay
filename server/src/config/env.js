@@ -38,7 +38,12 @@ export function loadConfig(env = process.env) {
   const sslRejectUnauthorized = String(env.PGSSL_REJECT_UNAUTHORIZED || 'false').toLowerCase() === 'true';
   const sslCaPath = (env.PGSSL_CA_PATH || '').trim();
 
-  const isConfigured = Boolean(databaseUrl) || Boolean(pgHost && pgUser && pgDatabase);
+  const hasExternalDb = Boolean(databaseUrl) || Boolean(pgHost && pgUser && pgDatabase);
+  // On Netlify, fall back to the built-in Netlify Database (managed Postgres)
+  // when no external DATABASE_URL / PG* connection is configured.
+  const useNetlifyDb = !hasExternalDb && Boolean((env.NETLIFY_DB_URL || '').trim());
+  const isConfigured = hasExternalDb || useNetlifyDb;
+  const source = useNetlifyDb ? 'netlify' : hasExternalDb ? 'external' : 'none';
 
   return Object.freeze({
     nodeEnv,
@@ -50,6 +55,7 @@ export function loadConfig(env = process.env) {
     corsOrigins: parseOrigins(env.CORS_ORIGINS),
     db: Object.freeze({
       isConfigured,
+      source,
       databaseUrl,
       host: pgHost,
       port: pgPort,

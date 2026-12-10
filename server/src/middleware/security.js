@@ -51,5 +51,28 @@ export function createSecurityMiddleware(appConfig) {
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
-  return [helmetMiddleware, corsMiddleware];
+  // Requests from the app's own pages are same-origin, not cross-origin, so they
+  // never need a CORS allowlist entry (browsers still send Origin on POST/PATCH).
+  const corsUnlessSameOrigin = (req, res, next) => {
+    if (isSameOrigin(req)) return next();
+    return corsMiddleware(req, res, next);
+  };
+
+  return [helmetMiddleware, corsUnlessSameOrigin];
+}
+
+function isSameOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return false;
+  let originHost;
+  try {
+    originHost = new URL(origin).host.toLowerCase();
+  } catch {
+    return false;
+  }
+  const hosts = [req.headers.host, req.headers['x-forwarded-host']]
+    .filter(Boolean)
+    .flatMap((value) => String(value).split(','))
+    .map((value) => value.trim().toLowerCase());
+  return hosts.includes(originHost);
 }

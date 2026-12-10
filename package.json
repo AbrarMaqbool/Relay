@@ -1,12 +1,13 @@
 {
   "name": "relay",
   "version": "0.2.0",
-  "description": "Relay — Real-time classroom interaction platform (Computer Networks project)",
+  "description": "Relay \u2014 Real-time classroom interaction platform (Computer Networks project)",
   "type": "module",
   "main": "server/src/server.js",
   "scripts": {
     "start": "node server/src/server.js",
     "dev": "node --watch server/src/server.js",
+    "build": "node -e \"console.log('Relay has no build step: client/ is static and the server runs from netlify/server/')\"",
     "db:test": "node database/test-connection.js",
     "db:migrate": "node database/migrate.js",
     "db:seed": "node database/seeds/seed_dev.js",
@@ -16,6 +17,8 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/server": "^0.1.6",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
